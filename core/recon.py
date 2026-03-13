@@ -40,11 +40,7 @@ def recon(domain_file):
 
         if httpx_bin:
 
-            run(
-                f"{httpx_bin} -silent -l {OUTPUT}/subdomains.txt "
-                f"-p 80,443,8080,8000,8888 "
-                f"-o {OUTPUT}/alive.txt"
-            )
+           run(f"{httpx_bin} -silent -l {OUTPUT}/subdomains.txt -p 80,443,8080,8000,8888 | sort -u > {OUTPUT}/alive.txt")
 
         else:
             print("[-] httpx not found")
@@ -58,7 +54,7 @@ def recon(domain_file):
     # -----------------------------
     if os.path.exists(f"{OUTPUT}/alive.txt"):
 
-        run(f"gau < {OUTPUT}/alive.txt > {OUTPUT}/gau.txt")
+         run(f"gau --subs < {OUTPUT}/alive.txt > {OUTPUT}/gau.txt 2>/dev/null")
 
     else:
         print("[-] alive.txt missing — skipping gau")

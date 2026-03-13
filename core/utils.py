@@ -5,9 +5,16 @@ def run(cmd):
 
     print(f"[+] Running: {cmd}")
 
-    process = subprocess.run(
-        cmd,
-        shell=True
-    )
+    try:
 
-    return process.returncode
+        process = subprocess.run(
+            cmd,
+            shell=True
+        )
+
+        return process.returncode
+
+    except KeyboardInterrupt:
+
+        print("\n[!] Scan interrupted by user\n")
+        exit(0)

@@ -1,5 +1,6 @@
 venv/
 output/
+domains.txt
 __pycache__/
 *.pyc
 *.log
